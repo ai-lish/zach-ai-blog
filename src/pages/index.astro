@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import ViewCount from '../components/ViewCount.astro';
-import { AI_WORKFLOW_SERIES, AI_WORKFLOW_TIMELINE } from '../data/ai-workflow-timeline';
+import { AI_WORKFLOW_TIMELINE } from '../data/ai-workflow-timeline';
+import { COLUMNS, columnOf } from '../data/columns';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -11,12 +12,13 @@ const allPosts = await getCollection('posts');
 const ideaPosts = allPosts.filter(({ data }) => data.idea !== undefined);
 const activeIdeaCount = ideaPosts.filter(({ data }) => data.idea!.status === 'build' || data.idea!.status === 'update').length;
 const conceptIdeaCount = ideaPosts.filter(({ data }) => data.idea!.status === 'concept').length;
-const publishedSeriesPosts = allPosts.filter(
-  (post) => post.data.series === AI_WORKFLOW_SERIES.id && typeof post.data.seriesPart === 'number',
-);
-const publishedByPart = new Map(publishedSeriesPosts.map((post) => [post.data.seriesPart!, post] as const));
-const latestEpisode = [...AI_WORKFLOW_SERIES.episodes].reverse().find((episode) => publishedByPart.has(episode.part));
-const latestSeriesPost = latestEpisode ? publishedByPart.get(latestEpisode.part) : undefined;
+const byNewest = (a: (typeof allPosts)[number], b: (typeof allPosts)[number]) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+const columns = COLUMNS.map((column) => {
+  const posts = allPosts.filter(column.matches).sort(byNewest);
+  const href = column.path ? `${base}${column.path}` : posts[0] ? `${base}posts/${posts[0].id}/` : undefined;
+  return { column, posts, href };
+}).filter(({ href }) => href !== undefined);
+const latestStory = allPosts.filter(({ data }) => data.category === 'math-story').sort(byNewest)[0];
 const timelineEntries = allPosts.flatMap((post) => {
   const relatedPeriods = AI_WORKFLOW_TIMELINE.filter((period) => post.data.developmentStages?.includes(period.id));
   return relatedPeriods.length > 0 ? [{ post, relatedPeriods, startPeriod: relatedPeriods[0]! }] : [];
@@ -28,18 +30,14 @@ const timelineStages = AI_WORKFLOW_TIMELINE.map((period) => ({
     .sort((a, b) => a.post.data.title.localeCompare(b.post.data.title, 'zh-Hant')),
 }));
 const unconfirmedPosts = allPosts
-  .filter(({ data }) => !data.idea && !(data.developmentStages?.length))
-  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh-Hant'));
+  .filter((post) => !post.data.idea && !(post.data.developmentStages?.length) && !columnOf(post))
+  .sort(byNewest);
 const formatDate = (date: Date) => date.toLocaleDateString('zh-Hant', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
-const categoryLabel = (post: (typeof allPosts)[number]) => {
-  if (post.data.category === 'material-design') return '教材設計記錄';
-  if (post.data.category === 'econ-math') return '經濟學數學實作體驗';
-  return '文章筆記';
-};
+const categoryLabel = (post: (typeof allPosts)[number]) => columnOf(post)?.kind ?? '文章筆記';
 ---
 
 <Layout title="Zach's Blog - AI 與數學學習" description="Zach 的 AI 與數學學習部落格">
@@ -52,24 +50,18 @@ const categoryLabel = (post: (typeof allPosts)[number]) => {
           記錄實際試過的工具、流程與判斷，讓下一次遇到同一個問題時，可以少走一點彎路。
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#development-timeline">按發展階段瀏覽 <span aria-hidden="true">↘</span></a>
+          <a class="button button-primary" href="#columns">瀏覽專欄 <span aria-hidden="true">↘</span></a>
         </div>
       </div>
 
-      <aside class="in-progress-card" aria-label="正在進行">
-        <p class="in-progress-kicker">正在進行</p>
-        {latestEpisode && latestSeriesPost ? (
-          <a class="in-progress-series" href={`${base}posts/${latestSeriesPost.id}/`}>
-            <span class="in-progress-meta">系列 · 第 {String(latestEpisode.part).padStart(2, '0')}／{String(AI_WORKFLOW_SERIES.episodes.length).padStart(2, '0')} 講 · {latestEpisode.title}</span>
-            <strong>{AI_WORKFLOW_SERIES.title}</strong>
-            <span class="series-progress-track" role="img" aria-label={`已出版 ${publishedByPart.size} 講，共 ${AI_WORKFLOW_SERIES.episodes.length} 講`}>
-              {AI_WORKFLOW_SERIES.episodes.map((episode) => (
-                <span class:list={{ 'is-published': publishedByPart.has(episode.part) }} aria-hidden="true"></span>
-              ))}
-            </span>
+      <aside class="in-progress-card" aria-label="最新內容">
+        <p class="in-progress-kicker">最新連載</p>
+        {latestStory && (
+          <a class="in-progress-series" href={`${base}posts/${latestStory.id}/`}>
+            <img class="in-progress-image" src={`${base}images/math-story/ep01/s4.jpg`} alt="" width="1344" height="756" />
+            <span class="in-progress-meta">歷史數學小說 · 第 {latestStory.data.seriesPart} 集</span>
+            <strong>{latestStory.data.title}</strong>
           </a>
-        ) : (
-          <p class="in-progress-series-empty">即將推出</p>
         )}
         <a class="in-progress-ideas" href={`${base}ideas/`}>
           <span class="in-progress-meta">想法紀錄</span>
@@ -81,15 +73,58 @@ const categoryLabel = (post: (typeof allPosts)[number]) => {
   </section>
 
   <div class="page-container">
+    <section id="columns" class="archive-section home-columns" aria-labelledby="columns-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">專欄</p><h2 id="columns-title">由你有興趣的開始</h2></div>
+        <span class="section-count">{columns.length} 個專欄</span>
+      </div>
+      <ul class="column-grid">
+        {columns.map(({ column, posts, href }) => (
+          <li>
+            <a class="column-card" href={href}>
+              <span class="post-label">{column.kind}</span>
+              <strong>{column.name}</strong>
+              <span class="column-card-description">{column.description}</span>
+              <span class="column-card-meta">
+                <span>適合：{column.audience}</span>
+                <span>{column.total ? `已出版 ${posts.length}／${column.total} ${column.unit}` : `${posts.length} ${column.unit}`}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {unconfirmedPosts.length > 0 && (
+        <section class="unconfirmed-posts" aria-labelledby="unconfirmed-title">
+          <div class="section-heading">
+            <h3 id="unconfirmed-title">其他文章</h3>
+            <span class="section-count">{unconfirmedPosts.length} 篇</span>
+          </div>
+          <ul class="unconfirmed-list">
+            {unconfirmedPosts.map((post) => (
+              <li>
+                <a class="unconfirmed-post" href={`${base}posts/${post.id}/`}>
+                  <span>{categoryLabel(post)} · {formatDate(post.data.pubDate)}</span>
+                  <strong>{post.data.title}</strong>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </section>
+
     <section id="development-timeline" class="archive-section home-development-timeline" aria-labelledby="development-timeline-title">
       <div class="section-heading">
-        <div><p class="section-kicker">文章索引</p><h2 id="development-timeline-title">按實際發展階段瀏覽</h2></div>
-        <span class="section-count">{timelineEntries.length + unconfirmedPosts.length} 篇文章</span>
+        <div><p class="section-kicker">AI 協作時間線</p><h2 id="development-timeline-title">按實際發展階段瀏覽</h2></div>
+        <span class="section-count">{timelineEntries.length} 篇文章</span>
       </div>
       <p class="home-development-timeline-intro">
         每篇文章列在開始的時段；指向或點選文章，相關時段會亮起。
       </p>
 
+      <details class="timeline-fold" data-timeline-fold open>
+        <summary>展開或收起時間線</summary>
       <ol class="development-stage-list" data-development-timeline>
         {timelineStages.map(({ period, entries }) => (
           <li id={`stage-${period.id}`} class="development-stage" data-stage-id={period.id}>
@@ -133,29 +168,16 @@ const categoryLabel = (post: (typeof allPosts)[number]) => {
           </li>
         ))}
       </ol>
-
-      {unconfirmedPosts.length > 0 && (
-        <section class="unconfirmed-posts" aria-labelledby="unconfirmed-title">
-          <div class="section-heading">
-            <h3 id="unconfirmed-title">其他文章</h3>
-            <span class="section-count">{unconfirmedPosts.length} 篇</span>
-          </div>
-          <ul class="unconfirmed-list">
-            {unconfirmedPosts.map((post) => (
-              <li>
-                <a class="unconfirmed-post" href={`${base}posts/${post.id}/`}>
-                  <span>{categoryLabel(post)} · {formatDate(post.data.pubDate)}</span>
-                  <strong>{post.data.title}</strong>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      </details>
     </section>
   </div>
 
   <script is:inline>
+    // 手機版先收起時間線，讀者不用捲過整條才見到頁尾。
+    if (window.matchMedia('(max-width: 760px)').matches && location.hash !== '#development-timeline') {
+      document.querySelector('[data-timeline-fold]')?.removeAttribute('open');
+    }
+
     const timelineRoot = document.querySelector('[data-development-timeline]');
     if (timelineRoot) {
       const posts = Array.from(timelineRoot.querySelectorAll('[data-stage-post]'));

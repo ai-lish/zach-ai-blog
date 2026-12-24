@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import ViewCount from '../components/ViewCount.astro';
+import { COLUMNS } from '../data/columns';
 
 interface Props {
   title: string;
@@ -16,6 +17,7 @@ const configuredGoatCounterCode = (import.meta.env.PUBLIC_GOATCOUNTER_CODE ?? ''
 const goatCounterCode = /^[a-z0-9-]+$/i.test(configuredGoatCounterCode) ? configuredGoatCounterCode : '';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const basePath = base.replace(/\/+$/, '') || '/';
+const isColumnPage = COLUMNS.some(({ path }) => path && currentPath === `${basePath}/${path}`.replace(/\/+$/, ''));
 ---
 
 <!doctype html>
@@ -43,7 +45,7 @@ const basePath = base.replace(/\/+$/, '') || '/';
 
         <nav class="site-nav" aria-label="主要導覽">
           <a class:list={{ 'is-active': currentPath === basePath }} href={base}>首頁</a>
-          <a class:list={{ 'is-active': currentPath === `${basePath}/material-design` }} href={`${base}material-design/`}>教材設計記錄</a>
+          <a class:list={{ 'is-active': isColumnPage }} href={`${base}#columns`}>專欄</a>
           <a class:list={{ 'is-active': currentPath === `${basePath}/ideas` }} href={`${base}ideas/`}>想法</a>
           <a class:list={{ 'is-active': currentPath === `${basePath}/about` }} href={`${base}about/`}>關於</a>
           <a class:list={{ 'is-active': currentPath === `${basePath}/newsletter` }} href={`${base}newsletter/`}>訂閱</a>

@@ -397,7 +397,7 @@ button {
 .home-hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem);
-  align-items: end;
+  align-items: center;
   gap: 2.5rem;
   padding-block: 4rem 3.75rem;
 }
@@ -2179,6 +2179,240 @@ a.idea-stage-pill:hover {
   margin-top: 0.35rem;
 }
 
+/* 首頁專欄 */
+.home-columns {
+  scroll-margin-top: 4rem;
+}
+
+.column-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.3rem 1.35rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 13px;
+  background: var(--surface-bg);
+  box-shadow: 4px 4px 0 var(--hard-shadow);
+}
+
+.column-card:hover {
+  border-color: var(--accent);
+}
+
+.column-card strong {
+  color: var(--ink);
+  font-size: 1.22rem;
+  font-weight: 900;
+  line-height: 1.45;
+}
+
+.column-card-description {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.column-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--dash);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.in-progress-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.35rem;
+  border-radius: 9px;
+}
+
+.timeline-fold > summary {
+  display: none;
+}
+
+/* 歷史數學小說 */
+.story-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: 3.5rem;
+}
+
+.story-hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.story-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--hard-shadow);
+}
+
+.story-episodes {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-episode {
+  display: grid;
+  min-height: 74px;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  background: var(--surface-bg);
+}
+
+a.story-episode:hover {
+  border-color: var(--accent);
+  box-shadow: 3px 3px 0 var(--hard-shadow);
+}
+
+.story-episode.is-upcoming {
+  border-style: dashed;
+  background: transparent;
+}
+
+.story-episode-number {
+  color: var(--accent);
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.story-episode strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.story-episode strong + span,
+.story-episode-status,
+.story-page-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+a.story-episode .story-episode-status {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.story-page-note {
+  margin: 1.4rem 0 0;
+}
+
+.story-contents {
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  background: var(--surface-bg);
+}
+
+.story-contents summary {
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.story-contents ol {
+  margin: 0;
+  padding: 0 1rem 0.7rem;
+  list-style: none;
+}
+
+.story-contents a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--accent);
+}
+
+.article-prose.story-prose {
+  max-width: 40rem;
+  margin-inline: auto;
+  font-size: 1.15rem;
+  line-height: 2;
+}
+
+.story-prose p {
+  margin-bottom: 1.3rem;
+}
+
+.story-prose figure {
+  margin: 2.2rem 0;
+}
+
+.story-prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+}
+
+.story-prose figcaption {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.story-prose .story-credit {
+  margin-top: 2.6rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--dash);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.story-next {
+  display: flex;
+  max-width: 40rem;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 2rem auto 0;
+  padding: 1.1rem 1.3rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 13px;
+  background: var(--surface-bg);
+  box-shadow: 4px 4px 0 var(--hard-shadow);
+}
+
+.story-next strong {
+  font-size: 1.15rem;
+}
+
+.story-next > span:last-child {
+  color: var(--muted);
+}
+
 @media (min-width: 1024px) {
   .series-sidebar {
     display: block;
@@ -2221,6 +2455,31 @@ a.idea-stage-pill:hover {
 }
 
 @media (max-width: 760px) {
+  .column-grid,
+  .story-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story-hero {
+    gap: 1.6rem;
+    padding-block: 2.5rem;
+  }
+
+  .timeline-fold > summary {
+    display: block;
+    min-height: 48px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 11px;
+    background: var(--surface-bg);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .timeline-fold[open] > summary {
+    margin-bottom: 1rem;
+  }
+
   .post-row {
     grid-template-columns: 28px minmax(0, 1fr);
   }

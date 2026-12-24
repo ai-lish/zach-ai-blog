@@ -1,0 +1,16 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const sections = Astro.props.headings.filter(({ depth }) => depth === 2);
+---
+
+<details class="story-contents">
+  <summary>本集目錄 · {sections.length} 節</summary>
+  <ol>
+    {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+  </ol>
+</details>
