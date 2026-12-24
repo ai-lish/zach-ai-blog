@@ -71,7 +71,7 @@ category: material-design
 
 涉及模擬交易時，內文須註明該實驗只屬模擬、不構成投資建議。沒有核實紀錄的報酬、回測或成交數字不要寫入文章。
 
-導覽列維持現狀，未加入此專欄入口。
+首頁「專欄」區會列出此專欄。
 
 ```yaml
 ---
@@ -81,6 +81,14 @@ description: "這篇文章記錄的實作過程。"
 category: econ-math
 ---
 ```
+
+### 專欄入口
+
+四個專欄的名稱、簡介、對象和路徑集中在 `src/data/columns.ts`；首頁卡片、導覽列「專欄」和文章頁的返回連結都由此讀取。新增專欄時在這裏加一項，並在 `src/content.config.ts` 的 `category` 加入相同 id。
+
+### 歷史數學小說《敢問其術》
+
+專欄頁路徑為 `/zach-ai-blog/math-story/`。每集文章用 `category: math-story` 及 `seriesPart`，各節以 `##` 作標題，會自動成為本集目錄。集數及狀態在 `src/data/math-story.ts`，只列已出版和正在準備的集數。插圖放 `public/images/math-story/ep<兩位數集數>/`，場面圖用 WebP（每張約 100 KB）。文末須註明哪些內容屬虛構，以及圖片由 AI 生成。
 
 ### 瀏覽次數設定
 

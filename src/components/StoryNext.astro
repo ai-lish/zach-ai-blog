@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import { MATH_STORY } from '../data/math-story';
+
+interface Props {
+  part: number;
+}
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const next = MATH_STORY.episodes.find((episode) => episode.part === Astro.props.part + 1);
+const nextPost = next
+  ? (await getCollection('posts', ({ data }) => data.category === 'math-story' && data.seriesPart === next.part))[0]
+  : undefined;
+---
+
+{next && (
+  <aside class="story-next" aria-label="下一集">
+    <span class="post-label">下一集</span>
+    {nextPost ? (
+      <a href={`${base}posts/${nextPost.id}/`}><strong>〈{next.title}〉</strong></a>
+    ) : (
+      <strong>〈{next.title}〉準備中</strong>
+    )}
+    <span>{next.topic}</span>
+  </aside>
+)}
