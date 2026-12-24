@@ -2356,11 +2356,17 @@ a.story-episode .story-episode-status {
   color: var(--accent);
 }
 
+/* 長篇正文用裝置內置字型：四千字正文用網上中文字型要多下載約 1 MB。 */
 .article-prose.story-prose {
+  font-family: system-ui, 'PingFang HK', 'Microsoft JhengHei', sans-serif;
   max-width: 40rem;
   margin-inline: auto;
   font-size: 1.15rem;
   line-height: 2;
+}
+
+.article-prose.story-prose h2 {
+  font-family: inherit;
 }
 
 .story-prose p {

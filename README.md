@@ -88,7 +88,7 @@ category: econ-math
 
 ### 歷史數學小說《敢問其術》
 
-專欄頁路徑為 `/zach-ai-blog/math-story/`。每集文章用 `category: math-story` 及 `seriesPart`，各節以 `##` 作標題，會自動成為本集目錄。集數及狀態在 `src/data/math-story.ts`，只列已出版和正在準備的集數。插圖放 `public/images/math-story/ep<兩位數集數>/`。文末須註明哪些內容屬虛構，以及圖片由 AI 生成。
+專欄頁路徑為 `/zach-ai-blog/math-story/`。每集文章用 `category: math-story` 及 `seriesPart`，各節以 `##` 作標題，會自動成為本集目錄。集數及狀態在 `src/data/math-story.ts`，只列已出版和正在準備的集數。插圖放 `public/images/math-story/ep<兩位數集數>/`，場面圖用 WebP（每張約 100 KB）。文末須註明哪些內容屬虛構，以及圖片由 AI 生成。
 
 ### 瀏覽次數設定
 

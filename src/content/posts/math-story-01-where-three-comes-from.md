@@ -18,7 +18,7 @@ seriesPart: 1
 
 我把試卷塞進校服外套口袋，回座位時見筆袋旁多出一枝暗紅細竹棍。剛捏起想扔掉，它卻猛地發燙，湧出紅光，浮現幾行亮字：知其數，未明其故。說清之日，方得啟程。
 
-<figure><img src="/zach-ai-blog/images/math-story/ep01/s1.jpg" alt="課室裏，竹籌忽然發出紅光。" width="1344" height="756" loading="lazy" /><figcaption>課室裏，竹籌忽然發出紅光。</figcaption></figure>
+<figure><img src="/zach-ai-blog/images/math-story/ep01/s1.webp" alt="課室裏，竹籌忽然發出紅光。" width="1344" height="756" loading="lazy" /><figcaption>課室裏，竹籌忽然發出紅光。</figcaption></figure>
 
 我用力甩手，竹棍卻黏在掌心甩不開。冷氣聲驟停，光管一暗，腳下地磚落了空。
 
@@ -26,7 +26,7 @@ seriesPart: 1
 
 公元 263 年？掌心紅光已熄，竹棍變得冰涼，竟是古代算籌。我把它收進外套口袋，院子那邊忽傳來重拍木案的聲響，有人高聲爭論起來。
 
-<figure><img src="/zach-ai-blog/images/math-story/ep01/s2.jpg" alt="余問獨自站在陌生的官倉。" width="1344" height="756" loading="lazy" /><figcaption>余問獨自站在陌生的官倉。</figcaption></figure>
+<figure><img src="/zach-ai-blog/images/math-story/ep01/s2.webp" alt="余問獨自站在陌生的官倉。" width="1344" height="756" loading="lazy" /><figcaption>余問獨自站在陌生的官倉。</figcaption></figure>
 
 ## 二、百箱變九十五斛半
 
@@ -62,7 +62,7 @@ seriesPart: 1
 
 一名瘦高男子蹲在牆邊，袖口沾着乾墨漬，面前攤開寫滿注釋的《九章算術》竹簡。他把歪掉的麻繩捋直，抬眼看我：「你剛才說的數——憑甚麼？」
 
-<figure><img src="/zach-ai-blog/images/math-story/ep01/s4.jpg" alt="劉徽反問，余問答不出。" width="1344" height="756" loading="lazy" /><figcaption>劉徽反問，余問答不出。</figcaption></figure>
+<figure><img src="/zach-ai-blog/images/math-story/ep01/s4.webp" alt="劉徽反問，余問答不出。" width="1344" height="756" loading="lazy" /><figcaption>劉徽反問，余問答不出。</figcaption></figure>
 
 「課本這樣印，老師也是這樣教的。」
 
@@ -238,6 +238,6 @@ seriesPart: 1
 
 他沒有接竹籌，只問我：「你說，那座山有多高？」
 
-<figure><img src="/zach-ai-blog/images/math-story/ep01/s8.jpg" alt="劉徽在大樹下仰望高山。" width="1344" height="756" loading="lazy" /><figcaption>「你說，那座山有多高？」</figcaption></figure>
+<figure><img src="/zach-ai-blog/images/math-story/ep01/s8.webp" alt="劉徽在大樹下仰望高山。" width="1344" height="756" loading="lazy" /><figcaption>「你說，那座山有多高？」</figcaption></figure>
 
 <p class="story-credit">劉徽和《九章算術》有史料記載，余問、孫吏、趙老伯和官倉事件是虛構的。人物及場面圖由 AI 生成，屬想像圖；數學圖由程式繪製。故事由作者與 AI 協作寫成。</p>
