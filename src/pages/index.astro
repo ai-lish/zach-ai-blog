@@ -173,9 +173,14 @@ const categoryLabel = (post: (typeof allPosts)[number]) => columnOf(post)?.kind 
   </div>
 
   <script is:inline>
-    // 手機版先收起時間線，讀者不用捲過整條才見到頁尾。
-    if (window.matchMedia('(max-width: 760px)').matches && location.hash !== '#development-timeline') {
-      document.querySelector('[data-timeline-fold]')?.removeAttribute('open');
+    // 手機版先收起時間線，讀者不用捲過整條才見到頁尾；視窗變闊後沒有展開按鈕，所以要自動展開。
+    const timelineFold = document.querySelector('[data-timeline-fold]');
+    if (timelineFold) {
+      const narrow = window.matchMedia('(max-width: 760px)');
+      if (narrow.matches && location.hash !== '#development-timeline') timelineFold.open = false;
+      narrow.addEventListener('change', () => {
+        if (!narrow.matches) timelineFold.open = true;
+      });
     }
 
     const timelineRoot = document.querySelector('[data-development-timeline]');
