@@ -56,6 +56,8 @@ seriesPart: 1
 
 孫吏臉色驟變，猛地捲起倉簿：「連朝廷法度都敢當眾指斥！今日若容你胡言亂語，全縣糧戶都不認官斛，督郵來了問誰的罪？欠契不必立了！日影一過石柱，即刻扣牛車封糧，連人帶箱送官！」
 
+<figure><img src="/zach-ai-blog/images/math-story/ep01/s3.webp" alt="一句話，把寬限也說沒了。" width="1344" height="756" loading="lazy" /><figcaption>一句話，把寬限也說沒了。</figcaption></figure>
+
 趙老伯臉無血色，慌忙扯住我的衣袖：「快別說了！好不容易求來的寬限全沒了！」
 
 我正僵在原地，腳邊傳來一聲輕咳。
@@ -83,6 +85,8 @@ seriesPart: 1
 「每根長一尺，與半徑等長。」劉徽說，「放進圓裏，首尾相接。」
 
 我蹲下身，將木條一根根放進圓內。第六根落下時，尾端正好接上第一根的頭，圍成一個正六邊形。
+
+<figure><img src="/zach-ai-blog/images/math-story/ep01/s5.webp" alt="六根一樣長的木條，剛好圍滿一圈。" width="1344" height="756" loading="lazy" /><figcaption>六根一樣長的木條，剛好圍滿一圈。</figcaption></figure>
 
 劉徽把一根偏了少許的木條推齊，抬眼問：「這圓的直徑多長？」
 
@@ -172,6 +176,8 @@ seriesPart: 1
 
 喊聲一逼，劉徽手下加速，多移了一格算籌。他報出得數，我一換算，竟是 314.9，孫吏已提筆要記。我按住竹簡，指着木片上的 314.3：「慢着！圓內的多邊形，怎會比上限更大？」劉徽重拍手背：「心急手滑，進錯一位！」
 
+<figure><img src="/zach-ai-blog/images/math-story/ep01/s6.webp" alt="內接多邊形竟大過上限，劉徽知道排錯了籌。" width="1344" height="756" loading="lazy" /><figcaption>內接多邊形竟大過上限，劉徽知道排錯了籌。</figcaption></figure>
+
 他推散重算。
 
 最後一枝算籌落定。一百九十二邊形面積約 314.1 平方寸。
@@ -207,6 +213,8 @@ seriesPart: 1
 院中沒了人聲。
 
 孫吏湊近斛口，緊繃的肩膀垂了下來。米面升到斛沿，幾乎平口。他回頭一望，日影剛碰上石柱。
+
+<figure><img src="/zach-ai-blog/images/math-story/ep01/s7.webp" alt="倒米驗證，眾人屏息細看。" width="1344" height="756" loading="lazy" /><figcaption>倒米驗證，眾人屏息細看。</figcaption></figure>
 
 我放下木刮板：「還低極細的一絲。因為『周得一百五十七，徑得五十』，仍比真圓略少。」
 
