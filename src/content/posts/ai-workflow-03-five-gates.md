@@ -1,6 +1,6 @@
 ---
 title: "一個數學老師的 AI 協作流程（三）：由初稿到上線的五道關卡"
-pubDate: 2026-12-26
+pubDate: 2026-12-25
 description: "同一日，兩次合併都沒有放行：一次攔住真的錯，一次只因檢查未做完。五道關卡怎樣運作，誰可以審，誰不可以。"
 category: notes
 series: ai-workflow

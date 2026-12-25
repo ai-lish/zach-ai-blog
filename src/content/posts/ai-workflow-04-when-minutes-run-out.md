@@ -1,6 +1,6 @@
 ---
 title: "一個數學老師的 AI 協作流程（四）：GitHub Actions 分鐘用完的應變"
-pubDate: 2026-12-26
+pubDate: 2026-12-25
 description: "一個月的自動檢查額度，月中便用完。他由找出最大的消耗開始，重新決定哪些自動化真正需要。"
 category: notes
 series: ai-workflow
@@ -43,7 +43,7 @@ GitHub Actions 是代人執行工作的服務：檔案一有改動，它便自�
 
 必要的檢查沒有取消，只是換了地方做。
 
-<img src="/zach-ai-blog/images/ai-workflow/actions-fallback.svg" alt="平時由雲端自動檢查及發布；額度用完後，改在本機核對版本、經允許清單和私隱檢查後發布，下月 1 日恢復。" loading="lazy" />
+<img src="/zach-ai-blog/images/ai-workflow/actions-fallback.svg" alt="平時由雲端自動檢查及發布；額度用完後，改在本機核對版本、經允許清單和私隱檢查後發布，預定下月 1 日恢復。" loading="lazy" />
 
 ## 11 月起的新安排
 

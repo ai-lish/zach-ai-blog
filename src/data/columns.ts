@@ -40,7 +40,7 @@ export const COLUMNS: Column[] = [
     name: MATH_STORY.title,
     kind: '歷史數學小說',
     audience: '中學生',
-    description: '中二學生余問回到三國，跟着劉徽找答案：圓周率怎樣算，爬不上的山又怎樣量。',
+    description: '中二學生余問回到三國，跟着劉徽找答案：圓周率怎樣算，爬不上的山和到不了的島又怎樣量。',
     path: 'math-story/',
     total: MATH_STORY.total,
     unit: '集',
