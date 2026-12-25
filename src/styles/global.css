@@ -2328,6 +2328,56 @@ a.story-episode .story-episode-status {
   margin: 1.4rem 0 0;
 }
 
+.story-era-title {
+  margin: 2.4rem 0 0.9rem;
+  font-size: 1.3rem;
+}
+
+.story-era,
+.article-prose .story-era {
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--rule);
+  list-style: none;
+}
+
+.story-era li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.35rem 0 0.35rem 1.2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.story-era li::before {
+  position: absolute;
+  top: 0.85rem;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+  content: '';
+}
+
+.story-era li.is-current::before {
+  background: var(--accent);
+}
+
+.story-era li.is-current span {
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .story-era li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
 .story-contents {
   max-width: 40rem;
   margin: 0 auto 2rem;

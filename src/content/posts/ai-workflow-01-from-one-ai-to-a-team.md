@@ -13,7 +13,7 @@ idea:
       date: 2026-10-18
       summary: 第 1 講出版，其餘 3 講製作中。
     - stage: update
-      date: 2026-12-26
+      date: 2026-12-25
       summary: 第 2 至 4 講出版，時間軸補上 11 至 12 月。
 developmentStages:
   - 2025-november

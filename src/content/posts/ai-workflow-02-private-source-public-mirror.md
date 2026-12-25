@@ -1,6 +1,6 @@
 ---
 title: "一個數學老師的 AI 協作流程（二）：private repo 做正本，public repo 做鏡像"
-pubDate: 2026-12-26
+pubDate: 2026-12-25
 description: "草稿和學生資料怎樣才不會誤放上網？他把正本和公開版分成兩個 repo，再由一次發布意外補上最後一步核對。"
 category: notes
 series: ai-workflow
