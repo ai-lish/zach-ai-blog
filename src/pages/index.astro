@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import ViewCount from '../components/ViewCount.astro';
 import { AI_WORKFLOW_TIMELINE } from '../data/ai-workflow-timeline';
 import { COLUMNS, columnOf } from '../data/columns';
+import { MATH_STORY } from '../data/math-story';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -18,7 +19,10 @@ const columns = COLUMNS.map((column) => {
   const href = column.path ? `${base}${column.path}` : posts[0] ? `${base}posts/${posts[0].id}/` : undefined;
   return { column, posts, href };
 }).filter(({ href }) => href !== undefined);
-const latestStory = allPosts.filter(({ data }) => data.category === 'math-story').sort(byNewest)[0];
+const latestStory = allPosts
+  .filter(({ data }) => data.category === 'math-story')
+  .sort((a, b) => (b.data.seriesPart ?? 0) - (a.data.seriesPart ?? 0))[0];
+const latestStoryCover = MATH_STORY.episodes.find(({ part }) => part === latestStory?.data.seriesPart)?.cover;
 const timelineEntries = allPosts.flatMap((post) => {
   const relatedPeriods = AI_WORKFLOW_TIMELINE.filter((period) => post.data.developmentStages?.includes(period.id));
   return relatedPeriods.length > 0 ? [{ post, relatedPeriods, startPeriod: relatedPeriods[0]! }] : [];
@@ -58,7 +62,7 @@ const categoryLabel = (post: (typeof allPosts)[number]) => columnOf(post)?.kind 
         <p class="in-progress-kicker">最新連載</p>
         {latestStory && (
           <a class="in-progress-series" href={`${base}posts/${latestStory.id}/`}>
-            <img class="in-progress-image" src={`${base}images/math-story/ep01/s4.webp`} alt="" width="1344" height="756" />
+            {latestStoryCover && <img class="in-progress-image" src={`${base}images/math-story/${latestStoryCover}`} alt="" width="1344" height="756" />}
             <span class="in-progress-meta">歷史數學小說 · 第 {latestStory.data.seriesPart} 集</span>
             <strong>{latestStory.data.title}</strong>
           </a>
