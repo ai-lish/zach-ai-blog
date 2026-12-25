@@ -14,7 +14,7 @@ const ideaPosts = allPosts.filter(({ data }) => data.idea !== undefined);
 const activeIdeaCount = ideaPosts.filter(({ data }) => data.idea!.status === 'build' || data.idea!.status === 'update').length;
 const conceptIdeaCount = ideaPosts.filter(({ data }) => data.idea!.status === 'concept').length;
 const byNewest = (a: (typeof allPosts)[number], b: (typeof allPosts)[number]) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
-const columns = COLUMNS.map((column) => {
+const columns = COLUMNS.filter(({ paused }) => !paused).map((column) => {
   const posts = allPosts.filter(column.matches).sort(byNewest);
   const href = column.path ? `${base}${column.path}` : posts[0] ? `${base}posts/${posts[0].id}/` : undefined;
   return { column, posts, href };
@@ -139,7 +139,7 @@ const categoryLabel = (post: (typeof allPosts)[number]) => columnOf(post)?.kind 
             </span>
             <div class="development-stage-content">
               <h3>{period.title}</h3>
-              {period.tabs.flatMap((tab) => tab.paragraphs).map((paragraph) => (
+              {(period.tabs[0]?.paragraphs ?? []).map((paragraph) => (
                 <p class="development-stage-summary">{paragraph}</p>
               ))}
               {entries.length > 0 && (

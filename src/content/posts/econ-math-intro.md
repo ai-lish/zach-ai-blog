@@ -6,7 +6,7 @@ category: econ-math
 developmentStages: []
 ---
 
-這個專欄記錄把經濟學和金融數學概念拿到實際工作裏試用的過程與心得。目前的試用有兩部分：為 YouTube 頻道「與數學做朋友」製作公開影片，以及進行美股模擬交易實驗。
+這個專欄記錄把經濟學和金融數學概念拿到實際工作裏試用的過程與心得。目前的試用有兩部分：為 YouTube 頻道「與數學做朋友」製作學習影片，以及進行美股模擬交易實驗。
 
 > **模擬交易只屬模擬，不構成投資建議。** 本專欄提到的交易實驗都是 paper trading，並非真實帳戶的買賣，也不代表任何可執行的投資方法。文章只記過程、規則設計和心得；沒有核實紀錄的報酬、回測或成交數字，不會寫進來。
 
@@ -20,25 +20,11 @@ developmentStages: []
 - 實際做了甚麼，例如組織影片例子，或寫下模擬實驗的規則
 - 做完之後的心得，以及仍然未驗證的部分
 
-## 公開影片
+## 學習影片
 
-影片放在頻道 [與數學做朋友 Math's Friend](https://www.youtube.com/channel/UCdEkIPE33ZAYFwLIeLnrtEg)。與此專欄直接相關、已經公開的兩條學習影片嵌在下面，也可以到 YouTube 開啟。
+> **2026 年 12 月更新：** 專欄暫停更新，正在重新整理。兩條影片已改為不公開，本文不再提供播放。
 
-<figure>
-  <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--rule);border-radius:11px;background:#13203a;">
-    <iframe src="https://www.youtube-nocookie.com/embed/68tErtdYi9o" title="夏普比率是什麼？粵語｜普通話｜English｜日本語 Sharpe Ratio Explained" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-  </div>
-  <figcaption><a href="https://www.youtube.com/watch?v=68tErtdYi9o">夏普比率是什麼？粵語｜普通話｜English｜日本語 Sharpe Ratio Explained</a></figcaption>
-</figure>
-
-<figure>
-  <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--rule);border-radius:11px;background:#13203a;">
-    <iframe src="https://www.youtube-nocookie.com/embed/AXMgibo8m-g" title="按波幅分配資金？粵語｜普通話｜English｜日本語 Volatility Sizing Explained" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
-  </div>
-  <figcaption><a href="https://www.youtube.com/watch?v=AXMgibo8m-g">按波幅分配資金？粵語｜普通話｜English｜日本語 Volatility Sizing Explained</a></figcaption>
-</figure>
-
-兩條片分別處理 Sharpe Ratio，以及按波幅分配資金（volatility sizing）。之後若寫到同一題目，會補充製作時的取捨，不會補上影片沒有提供、這裏也尚未核實的數據。
+兩條片分別處理 Sharpe Ratio，以及按波幅分配資金（volatility sizing）。
 
 ## 模擬交易實驗
 

@@ -19,6 +19,8 @@ export interface Column {
   path?: string;
   total?: number;
   unit: string;
+  /** 暫停的專欄不在首頁顯示；專欄頁及文章保留，重開時刪去此項。 */
+  paused?: boolean;
   matches: (post: Post) => boolean;
 }
 
@@ -38,7 +40,7 @@ export const COLUMNS: Column[] = [
     name: MATH_STORY.title,
     kind: '歷史數學小說',
     audience: '中學生',
-    description: '中二學生余問回到三國，向劉徽追問：圓周率是怎樣算出來的？',
+    description: '中二學生余問回到三國，跟着劉徽找答案：圓周率怎樣算，爬不上的山又怎樣量。',
     path: 'math-story/',
     total: MATH_STORY.total,
     unit: '集',
@@ -62,6 +64,7 @@ export const COLUMNS: Column[] = [
     description: '把經濟學和金融數學的概念用在影片和模擬實驗。',
     path: 'econ-math/',
     unit: '篇',
+    paused: true,
     matches: ({ data }) => data.category === 'econ-math',
   },
 ];

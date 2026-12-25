@@ -48,7 +48,6 @@ const isColumnPage = COLUMNS.some(({ path }) => path && currentPath === `${baseP
           <a class:list={{ 'is-active': isColumnPage }} href={`${base}#columns`}>專欄</a>
           <a class:list={{ 'is-active': currentPath === `${basePath}/ideas` }} href={`${base}ideas/`}>想法</a>
           <a class:list={{ 'is-active': currentPath === `${basePath}/about` }} href={`${base}about/`}>關於</a>
-          <a class:list={{ 'is-active': currentPath === `${basePath}/newsletter` }} href={`${base}newsletter/`}>訂閱</a>
           <button id="dark-toggle" type="button" aria-label="切換深色模式" title="切換深色模式">
             <svg id="sun-icon" class="theme-icon hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
@@ -74,7 +73,6 @@ const isColumnPage = COLUMNS.some(({ path }) => path && currentPath === `${baseP
         <div class="footer-links">
           <ViewCount path="" label="瀏覽次數" />
           <a href="https://github.com/ai-lish/zach-ai-blog" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:zach@example.com">Email</a>
         </div>
       </div>
     </footer>

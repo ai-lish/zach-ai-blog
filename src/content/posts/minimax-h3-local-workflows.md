@@ -6,13 +6,13 @@ cover: "images/minimax-h3-i2v-errors.png"
 developmentStages: []
 ---
 
-這篇文章記錄在 Windows 11 上建構 MiniMax H3 本機 video workflow 的實際步驟。目標是先跑通一條可以重現的 Text-to-Video（T2V）管線，再理解 Image-to-Video（I2V）及 First/Last-Frame-to-Video（FL2V）的輸入差異。
+本文記錄我在 Windows 11 上建立 MiniMax H3 本機 video workflow 的步驟。我先測試 Text-to-Video（T2V）管線，再整理 Image-to-Video（I2V）和 First/Last-Frame-to-Video（FL2V）的輸入差異。
 
 測試使用本機 GPU 和本機模型，沒有使用私人相片，也沒有把素材送到雲端 AI 服務。參考圖示範會使用合成圖或其他不含私人資料的圖像。
 
 ## 先分清 H3 與 Stable Diffusion
 
-MiniMax H3 不是 SDXL checkpoint，也不是 Stable Diffusion workflow 的另一個 sampler。它是一條獨立的 video/audio diffusion 管線；ComfyUI Desktop 只是負責載入節點、模型和 workflow。
+MiniMax H3 使用獨立的 video/audio diffusion 管線。ComfyUI Desktop 在這個流程中負責載入節點、模型和 workflow。
 
 ```text
 prompt / optional reference frames
@@ -23,7 +23,7 @@ prompt / optional reference frames
         -> MP4 video with native audio
 ```
 
-H3 的音訊不是另外呼叫 Ollama、TTS 或 Stable Audio 才產生。prompt 中的 `Audio:` 描述會和畫面一起交給 H3，輸出可包含影像、聲效、音樂或語音。這不代表它可以取代本專案日後的獨立 TTS／STT／音樂工具；本篇只處理 H3 video workflow。
+prompt 中的 `Audio:` 描述會和畫面一起交給 H3，輸出可包含影像、聲效、音樂或語音。本篇只整理 H3 video workflow，不涉及獨立的 TTS、STT 或音樂工具。
 
 ## 測試環境
 
@@ -38,7 +38,7 @@ H3 的音訊不是另外呼叫 Ollama、TTS 或 Stable Audio 才產生。prompt 
 - Torch `2.12.1+cu130`
 - Attention backend：PyTorch SDPA，沒有安裝 `xformers`
 
-Desktop 版和 Agent／portable 版仍然是兩個獨立 runtime。可以共用模型和 output，但不要共用 Python、Torch 或 custom node environment。
+Desktop 版和 Agent／portable 版是兩個獨立 runtime。兩者可以共用模型和 output 資料夾，Python、Torch 及 custom node environment 則分開管理。
 
 ## H3 檔案各自做甚麼
 
@@ -58,11 +58,11 @@ H3 的檔案不是全部放在 `checkpoints`。每一類權重由不同 ComfyUI 
 C:\Users\User\Documents\AI agent\ComfyUI_windows_portable\ComfyUI\models
 ```
 
-`heretic` 是社群修改過的 text encoder 檔名，不是官方保證的「無審查」模式。它不會改變本機資料流向，也不代表所有 prompt 或輸出必然不受限制；只測試合法的成人虛構角色內容，避免使用真人私人相片。
+`heretic` 是社群修改過的 text encoder 檔名。這個名稱本身不代表官方提供了「無審查」模式，也不代表所有 prompt 或輸出都不受限制。本次測試使用成人虛構角色內容，沒有使用真人私人相片。
 
 ## 設定 Desktop 的共用模型路徑
 
-如果 Desktop 的 model dropdown 看不到上述檔案，先把共用模型根目錄加入 Desktop instance。現時設定檔位於：
+如果 Desktop 的 model dropdown 看不到上述檔案，可把共用模型根目錄加入 Desktop instance。設定檔位置如下：
 
 ```text
 C:\AI\ComfyUI-Desktop\ComfyUI\ComfyUI\extra_model_paths.yaml
@@ -91,11 +91,11 @@ vae\minimax_h3_audio_vae_fp32.safetensors
 loras\minimax_h3_turbo_v4_step600_ema.safetensors
 ```
 
-下載中的 `.part` 檔案不可當成模型使用。檔案完成後才會改為 `.safetensors`；如果 dropdown 仍顯示舊檔名，先 refresh model list 或重啟 Desktop。
+下載中的 `.part` 檔案尚未完成，不能作為模型載入。下載完成後檔案會成為 `.safetensors`；如果 dropdown 仍顯示舊檔名，可 refresh model list 或重啟 Desktop。
 
 ## Workflow A：先建立 H3 T2V
 
-這是第一條應該完成的 workflow。它不需要參考圖，因此最適合先驗證模型、VRAM、sampler、VAE 和 MP4 output 是否完整。
+先完成這條 workflow，確認模型、VRAM、sampler、VAE 和 MP4 output 都能正常運作。這一步不需要參考圖。
 
 ### A-1. 開啟空白或內置 template
 
@@ -126,7 +126,7 @@ video_minimax_h3_t2v
 13. `CreateVideo`
 14. `SaveVideo`
 
-雖然 node 名稱是 `Image to Video`，它的 `first_frame` 和 `last_frame` 是 optional。兩個輸入都留空時，這條就是 T2V。
+這個 node 雖名為 `Image to Video`，但 `first_frame` 和 `last_frame` 都是 optional。兩個輸入留空時，便可用作 T2V。
 
 ### A-3. 逐條連線
 
@@ -148,7 +148,7 @@ VAEDecode.IMAGE + VAEDecodeAudio.AUDIO -> CreateVideo
 CreateVideo.VIDEO -> SaveVideo.video
 ```
 
-在不同 ComfyUI 版本，socket 的中文翻譯可能略有不同；以 socket type 和顏色為準。`MiniMax H3 Image to Video.LATENT` 應連到 sampler 的 latent input，`RandomNoise.NOISE` 連到 sampler 的 noise input，不能把兩者倒轉。
+不同 ComfyUI 版本的 socket 中文名稱可能略有差異，可按 socket type 和顏色辨認。`MiniMax H3 Image to Video.LATENT` 連到 sampler 的 latent input，`RandomNoise.NOISE` 則連到 noise input。
 
 ### A-4. 設定 loader 和取樣參數
 
@@ -168,11 +168,11 @@ CreateVideo.VIDEO -> SaveVideo.video
 | `CreateVideo` | fps `24`，bit depth `8` |
 | `SaveVideo` | prefix `video/H3_Heretic_T2V` |
 
-H3 原生畫布約為 768px short edge，並有像素上限；`736x416` 是本機 16GB VRAM 的保守起步值。先確認 pipeline 成功，再增加解析度或 duration。
+H3 原生畫布的 short edge 約為 768px，並設有像素上限。`736x416` 是這部 16GB VRAM 電腦採用的起步尺寸；確認 pipeline 成功後才增加解析度或 duration。
 
 ### A-5. 寫入 prompt
 
-H3 會同時理解畫面、鏡頭和聲音，所以 prompt 應按時間順序寫。以下例子是成人虛構角色，不依賴任何真人圖：
+H3 可同時處理畫面、鏡頭和聲音描述，以下 prompt 按時間順序編排。例子使用成人虛構角色，沒有真人參考圖：
 
 ```text
 Anime-style cinematic VTuber introduction. A clearly adult fictional university student in her mid-twenties, short dark-blue hair, navy blazer and white shirt, standing in a quiet campus courtyard at golden hour. Clean 2D anime linework, stable face, natural blinking and a small confident smile.
@@ -199,7 +199,7 @@ log 顯示 H3 會把部分權重 offload 到 RAM：text encoder 約載入 13,282
 
 ## Workflow B：I2V 與 FL2V
 
-T2V 是由 prompt 自行發明畫面；I2V 和 FL2V 則先提供圖像錨點。這兩條 workflow 的 H3 核心模型相同，差別在 conditioning 是否收到 frame。
+T2V 按 prompt 生成畫面；I2V 和 FL2V 則加入圖像作為錨點。I2V 和 FL2V 使用相同的 H3 核心模型，差別在於 conditioning 收到哪些 frame。
 
 ### B-1. 開啟內置 I2V template
 
@@ -258,11 +258,11 @@ Screenshot 中的 `lora_name` 是該 wrapper 的 Turbo 控件，不是「參考�
 | I2V | prompt + `first_frame` | 以合成角色圖作外觀及第一幀錨點 | 需要管理 input 圖及尺寸 |
 | FL2V | prompt + `first_frame` + `last_frame` | 控制開場和結尾姿態、轉場或產品鏡頭 | 兩端圖像要一致，條件更容易互相衝突 |
 
-本專案的操作順序固定為：T2V smoke test -> I2V 單一 first frame -> FL2V 雙 frame。不要在 T2V 尚未成功時先加入 LoRA、reference video、audio guide 或其他 custom nodes。
+本次採用的測試次序是：T2V smoke test -> I2V 單一 first frame -> FL2V 雙 frame。先確認 T2V 成功，再加入 LoRA、reference video、audio guide 或其他 custom nodes。
 
 ## 讓結果可以重現
 
-每次保存 workflow 時，同步記錄：
+保存 workflow 時，也記錄以下設定：
 
 ```text
 model files and exact filenames
@@ -304,4 +304,4 @@ workflow JSON 只記錄節點和參數，不會把數十 GB 的模型嵌入檔�
 - [ComfyUI H3 setup and inference](https://github.com/ModelTC/Minimax-H3-Turbo/blob/main/COMFYUI_SETUP_AND_INFERENCE.md)
 - [Comfy-Org MiniMax-H3 models](https://huggingface.co/Comfy-Org/MiniMax-H3)
 
-官方 template 可能會隨 ComfyUI Desktop 更新而改變 default steps、模型檔名或 node 介面。文章中的路徑和 T2V 結果是本機這次驗證的紀錄；如果 dropdown 或 socket 與文章不同，先以當前 Desktop 的 node schema 和完整錯誤訊息為準，不要混用舊 portable custom node 的 workflow。
+ComfyUI Desktop 更新後，官方 template 的 default steps、模型檔名或 node 介面可能改變。本文的路徑和 T2V 結果記錄了本機這次測試；若 dropdown 或 socket 不同，應按目前 Desktop 的 node schema 和完整錯誤訊息排查，並確認 workflow 與所用版本相符。
