@@ -119,7 +119,7 @@ export const AI_WORKFLOW_TIMELINE: AiWorkflowTimelinePeriod[] = [
     id: '2026-october',
     dateLabel: '2026 年 10 月',
     title: '工具和分工擴展',
-    parts: [1],
+    parts: [1, 2, 3, 4],
     tabs: [
       {
         title: '概要',
@@ -127,6 +127,64 @@ export const AI_WORKFLOW_TIMELINE: AiWorkflowTimelinePeriod[] = [
           '9 月 29 日起，他用 Gemini 筆記本作共享資料；10 月 4 日首次由 Codex 經瀏覽器操作 Gemini 起稿，gpt-6-astra 亦從當日起獨立審閱。',
           '10 月 12 日，他試用 MiniMax 語音為教學影片配音；10 月 17 日首次用 Manim 製作教學影片。',
           '這段期間亦涉及 GitHub 及 Google Apps Script；Claude Opus 5.5（high）指揮 Codex gpt-6-luna（max）共同操作，均成功。',
+        ],
+      },
+      {
+        title: '分鐘用完',
+        paragraphs: [
+          '10 月 18 日，GitHub Actions 每月 3,000 分鐘的額度在月中用完。',
+          '他停用自動觸發的工作，暫時改在本機檢查和發布。',
+        ],
+      },
+    ],
+  },
+  {
+    id: '2026-november',
+    dateLabel: '2026 年 11 月',
+    title: '把做法寫成規則',
+    parts: [4],
+    tabs: [
+      {
+        title: '技能文件',
+        paragraphs: [
+          '他把審閱、派工、合併等重複做法寫成共用文件，Claude 和 Codex 讀同一份。',
+          '到 12 月，共有 19 份共用，另有 4 份給 Gemini。',
+        ],
+      },
+      {
+        title: '用量',
+        paragraphs: [
+          '11 月 1 日起，他為自動檢查訂下每月 3,000 分鐘的上限，用到八成便停用非必要的工作。',
+          '11 月 21 日起，Gemini 分擔製作、批量和重複的工作，成果由 Claude 或 Codex 把關。',
+        ],
+      },
+      {
+        title: '少而易記',
+        paragraphs: [
+          '11 月 22 日，他把對話串改為一件事一條，名稱只寫事情本身。',
+          '「因為真人工作時不能夠有太多個討論串出現，並且名稱要容易搜尋同記得。」',
+        ],
+      },
+    ],
+  },
+  {
+    id: '2026-december',
+    dateLabel: '2026 年 12 月',
+    title: '重新分配角色',
+    parts: [3],
+    tabs: [
+      {
+        title: '審閱者',
+        paragraphs: [
+          '12 月 1 日，他停用 Grok Bot，並讓 Gemini 也可以擔任審閱，但要看使用哪個模型。',
+          '「可審閱不代表能審閱，視乎MODEL」。製作的一方仍不可審自己的成果。',
+        ],
+      },
+      {
+        title: '一齊寫故事',
+        paragraphs: [
+          '幾個 AI 各寫一稿、匿名評分，再由他決定，寫成歷史數學小說《敢問其術》。',
+          '第一、二集在 12 月 25 日上線。',
         ],
       },
     ],

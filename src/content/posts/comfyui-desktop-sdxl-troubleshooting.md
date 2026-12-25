@@ -6,7 +6,7 @@ cover: "images/comfyui-desktop-sdxl-baseline.png"
 developmentStages: []
 ---
 
-這篇文章記錄一次完整的 ComfyUI Desktop 新手實戰：由安裝後設定模型資料夾、建立第一個 SDXL workflow，到遇到 `CUDA error: unknown error`，最後在 RTX 5080 上成功生成第一張動漫風圖片。
+本文記錄我使用 ComfyUI Desktop 的一次實作：設定模型資料夾、建立 SDXL workflow，並排查 `CUDA error: unknown error`，最後在 RTX 5080 上成功生成圖片。
 
 整個生成流程使用本機 GPU。測試沒有使用私人相片，也沒有把圖片送到雲端 AI 服務。
 
@@ -21,7 +21,7 @@ developmentStages: []
 | ComfyUI | 以 node graph 組合模型、提示詞及取樣流程的生成引擎 |
 | ComfyUI Desktop | 管理及啟動本地 ComfyUI instance 的桌面程式 |
 
-因此，Desktop 不是另一個生成模型；它只是負責啟動 ComfyUI。真正生成圖片的是 `Animagine XL` checkpoint 加上 ComfyUI 的 workflow。
+Desktop 負責管理及啟動 ComfyUI instance。這次生成圖片時，使用的是 `Animagine XL` checkpoint 和 ComfyUI workflow。
 
 ## 測試環境與資料夾
 
@@ -35,14 +35,14 @@ developmentStages: []
 - ComfyUI `0.34.5`
 - checkpoint：`animagine-xl-4.0-opt.safetensors`
 
-我的 Agent 版和 Desktop 版保留獨立的 runtime：
+我把 Agent 版和 Desktop 版保留為兩個獨立 runtime：
 
 ```text
 C:\AI\ComfyUI                         Agent 版程式及 .venv
 C:\AI\ComfyUI-Desktop\ComfyUI        Desktop 版程式及獨立環境
 ```
 
-兩者可以共用模型及輸出資料夾，但不應共用 Python、Torch 或 custom node 安裝環境。這樣 Agent 可以繼續使用 Git + `venv`，Desktop 則由桌面程式管理。
+兩者可以共用模型及輸出資料夾。Python、Torch 和 custom node 安裝環境則分開管理：Agent 版使用 Git 和 `venv`，Desktop 版由桌面程式管理。
 
 本次共用資料夾設定為：
 
@@ -90,7 +90,7 @@ Load VAE              -> VAE Decode
 
 這時 diffusion model 應放在 `models/diffusion_models`，text encoder 應放在 `models/text_encoders`，不能互換，也不能把 text encoder 當成 checkpoint 放入 `models/checkpoints`。text encoder 必須與該 model family 匹配，例如 SDXL、Flux、Qwen Image 的 text encoder 不是通用替代品。
 
-因此，看到 ComfyUI 的 `text_encoders` 資料夾有檔案，並不代表每個 SDXL workflow 都需要手動接入；要先看 workflow 使用的是 `Load Checkpoint`，還是「分開載入 diffusion model + text encoder + VAE」的架構。
+是否需要獨立 text encoder，要看 workflow 的載入方式：`Load Checkpoint` 會提供本例所需的 `CLIP`，分開載入 diffusion model 的 workflow 才要另外接入相應的 text encoder 和 VAE。
 
 ## 在 Desktop 設定模型與輸出位置
 
@@ -103,7 +103,7 @@ Load VAE              -> VAE Decode
 5. 在「共享輸出」設定 `C:\AI\ComfyUI\output`。
 6. 重新啟動 ComfyUI instance。
 
-「共享模型」會讓 Desktop 找到 Agent 版已下載的 checkpoint；「共享輸出」則讓兩個版本的結果集中在同一個位置。這不代表兩個版本共用 venv。
+「共享模型」讓 Desktop 找到 Agent 版已下載的 checkpoint；「共享輸出」則把兩個版本的結果放在同一位置。兩個版本仍各自使用獨立的 venv。
 
 如果只想確認模型檔案是否真的存在，可以在 PowerShell 執行：
 
@@ -214,7 +214,7 @@ CLIP/text encoder model load device: cuda:0
 torch.cuda.synchronize()
 ```
 
-這代表 checkpoint 已經被找到，問題較接近 CUDA context、allocator 或 offload 組合，而不是模型路徑錯誤。
+從這段 log 可見 checkpoint 已被找到。當時的排查方向因此轉到 CUDA context、allocator 或 offload 組合。
 
 ## 先分辨 Torch 是否本身正常
 
@@ -236,11 +236,11 @@ capability= (12, 0)
 tensor_sync=PASS
 ```
 
-因此，Torch 可以識別 RTX 5080，基本 CUDA 運算也正常。問題集中在 ComfyUI Desktop 的預設記憶體管理組合。
+結果顯示 Torch 可以識別 RTX 5080，基本 CUDA 運算亦正常。接下來檢查 ComfyUI Desktop 的預設記憶體管理參數。
 
 ## 修正 Desktop 的啟動參數
 
-Desktop 預設可能啟用 `cudaMallocAsync`、dynamic VRAM 及 async offload。對這次環境，改用較保守的 ComfyUI 啟動參數：
+這次環境改用以下 ComfyUI 啟動參數，停用 `cudaMallocAsync`、dynamic VRAM 和 async offload：
 
 ```text
 --enable-manager --disable-cuda-malloc --disable-dynamic-vram --disable-async-offload
@@ -248,7 +248,7 @@ Desktop 預設可能啟用 `cudaMallocAsync`、dynamic VRAM 及 async offload。
 
 在 Desktop instance 的設定中找到 `Startup Args` 或「啟動參數」，保留原有的 `--enable-manager`，加入其餘三個參數。儲存後完全重新啟動 Desktop instance。
 
-除非 log 顯示另一個明確問題，否則不要因為這次錯誤立即更換 Torch build，也不要為了消除 cu130 warning 而跳到另一個 nightly 版本。先固定已能通過 smoke test 的版本。
+這次沒有更換已通過 smoke test 的 Torch build，也沒有為了消除 cu130 warning 改用另一個 nightly 版本。若之後的 log 顯示其他問題，應按新的錯誤再排查。
 
 如果 Agent 版、Portable 版及 Desktop 版同時運行，排錯時最好暫停另外兩個版本，只保留正在測試的 instance。多個版本同時使用同一張 GPU，會令 VRAM 和 CUDA context 判斷變得不清楚。
 
@@ -302,14 +302,14 @@ C:\AI\ComfyUI\output
 
 ## 這次驗證了甚麼，尚未驗證甚麼？
 
-這次已驗證：
+這次測試確認：
 
 - ComfyUI Desktop 能讀取共用模型資料夾。
 - Animagine XL SDXL checkpoint 能在 RTX 5080 16GB 上生成。
 - `1024 x 1024`、batch 1 的基本 workflow 可運行。
 - Desktop 的保守啟動參數可以避開本次 allocator/offload 錯誤。
 
-這次尚未驗證：
+這次沒有測試：
 
 - IP-Adapter FaceID
 - InsightFace 與 `CUDAExecutionProvider`

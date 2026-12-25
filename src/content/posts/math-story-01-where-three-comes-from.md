@@ -4,6 +4,8 @@ pubDate: 2026-12-25
 description: "余問背得出 3.14，卻答不出它從哪裏來。一枝竹籌把余問帶到三國的官倉，遇上劉徽。"
 category: math-story
 seriesPart: 1
+developmentStages:
+  - 2026-december
 ---
 
 ## 一、紅筆叉號

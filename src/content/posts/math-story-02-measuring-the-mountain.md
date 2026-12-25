@@ -4,6 +4,8 @@ pubDate: 2026-12-25
 description: "一座爬不上去的山，差幾丈便要派全村鑿崖。余問算出人人都想聽的數，卻發現漏了一棵樹。"
 category: math-story
 seriesPart: 2
+developmentStages:
+  - 2026-december
 ---
 
 ## 一、大樹問山
