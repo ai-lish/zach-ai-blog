@@ -20,6 +20,8 @@ developmentStages:
 
 何木匠解下水囊遞過去，見他兩隻手縛着，又拿回來，餵他喝。
 
+<figure><img src="/zach-ai-blog/images/math-story/ep04/s1.webp" alt="夜裏的馬槽旁，草料堆得滿滿。何木匠跪着，把水囊湊到阿順嘴邊；阿順坐在地上，雙手被麻繩縛在身前" width="1344" height="756" loading="lazy" /><figcaption>何木匠餵被綁的阿順喝水</figcaption></figure>
+
 管驛站的田吏捧着一卷竹簡走出來，走路也低着頭看字。
 
 「看冊。」他把竹簡攤到燈下，「山圖送出那晚，渡口水漲，在站裏擱了一夜，掛在廳堂架上。投宿的一共六人：周圖吏、阿順、賣席的兩夫妻、兩個鹽販。竹簡由阿順送來，又由阿順送走。一百六十四丈變了一百七十四，過了線，要派役。不是他改，是誰？」
@@ -53,6 +55,8 @@ developmentStages:
 「手肘放心靠。這張案從前搖得像船，前些日子掃地拾到塊硬泥，墊住腳便穩了。」
 
 劉徽一坐下便看見那塊泥墊歪了，彎腰想把它扶正。木勺「啪」一聲敲在他手背上。
+
+<figure><img src="/zach-ai-blog/images/math-story/ep04/s2.webp" alt="廚房裏，劉徽彎腰伸手去扶案腳下的泥塊，灶婆的木勺敲在他手背上。余問捧着缺口碗忍笑，身後架上放着六隻一樣的碗" width="1344" height="756" loading="lazy" /><figcaption>灶婆不准劉徽碰她的矮案</figcaption></figure>
 
 「別動！你扶正了它，我的案就歪了。」
 
@@ -120,6 +124,8 @@ developmentStages:
 
 「每隻手拿走一枚。堆裏少了幾枚，就有幾隻手！」
 
+<figure><img src="/zach-ai-blog/images/math-story/ep04/s3.webp" alt="余問、劉徽、灶婆圍着矮案，手上各拿着一枚銅錢，案上剩下三枚" width="1344" height="756" loading="lazy" /><figcaption>三個人，各收回一枚</figcaption></figure>
+
 八錢改為七錢，也是每人收回一枚。那堆錢本來比鵝價多三枚，拿掉三枚，才剛好夠；還要再拿走四枚，才會變成欠四枚。
 
 「所以要加！三枚再加四枚，七隻手！」
@@ -156,6 +162,8 @@ developmentStages:
 
 那隻手停了很久，然後拿起了筆。
 
+<figure><img src="/zach-ai-blog/images/math-story/ep04/s4.webp" alt="由漆黑的廚房望過牆洞，只見半張矮案、一枚空白木牘，和一隻拿着毛筆的粗糙的手" width="1344" height="756" loading="lazy" /><figcaption>由牆洞望出去：何木匠拿起了筆</figcaption></figure>
+
 上次我說得太快。這次，我說得太慢。
 
 ## 四、一抱草料
@@ -183,6 +191,8 @@ developmentStages:
 何木匠看着手裏的筆，看了很久。
 
 他站起來，走出廳堂。我從門口望出去。他走到馬槽邊，彎下腰，抱起一大抱草料，添進槽裏。
+
+<figure><img src="/zach-ai-blog/images/math-story/ep04/s5.webp" alt="由廳堂門口望出去，月色下，何木匠背着身，把一大抱草料添進馬槽。馬低頭吃草，阿順縛着手坐在一旁" width="1344" height="756" loading="lazy" /><figcaption>何木匠把草料添進馬槽</figcaption></figure>
 
 「誰准你添的！」田吏追到門口，「套上籠頭！再添一根草，我連你一起押去！」
 
@@ -223,6 +233,8 @@ developmentStages:
 還要有人拿走一枚。可是廚房裏每一隻手，都已經拿過了。
 
 門檻那邊傳來乾草的沙沙聲。阿順站起身，走到案前，把縛在一起的兩隻手伸到碗底下，夾出一枚錢。
+
+<figure><img src="/zach-ai-blog/images/math-story/ep04/s6.webp" alt="缺口碗倒扣在案上，碗下有一堆銅錢。阿順兩隻手縛在一起，由碗底夾出一枚，余問和何木匠在兩旁看着" width="1344" height="756" loading="lazy" /><figcaption>阿順縛着的手，拿走碗底的一枚錢</figcaption></figure>
 
 叮的一聲，錢落在案上。
 
@@ -336,6 +348,8 @@ developmentStages:
 
 何木匠從腰間抽出削木的小刀，走到門檻前，割開阿順腕上的繩子。
 
+<figure><img src="/zach-ai-blog/images/math-story/ep04/s7.webp" alt="門檻旁，何木匠用小刀割斷阿順腕上的麻繩。身後的案上，是放下了的筆、滴了墨的木牘和缺口碗" width="1344" height="756" loading="lazy" /><figcaption>何木匠割開阿順的繩子</figcaption></figure>
+
 阿順揉着手腕，第一件事是跑出去，替馬脫了籠頭。
 
 ## 七、又搖了
@@ -349,6 +363,8 @@ developmentStages:
 我拾起那塊泥，想墊回去，手指卻摸到幾道坑紋。背面是繩子壓出來的。我翻到正面，上面有半個方印，印裏剩下一個字。
 
 「守。」劉徽湊到燈下，「太守的守。這是封泥。你在哪裏拾到？」
+
+<figure><img src="/zach-ai-blog/images/math-story/ep04/s8.webp" alt="油燈旁，劉徽掌心放着一塊缺了一邊的乾泥，背面有兩道繩子壓出來的坑紋。余問湊近看，身後矮案歪向一邊，銅錢散在地上" width="1344" height="756" loading="lazy" /><figcaption>墊住案腳的，原來是半塊封泥</figcaption></figure>
 
 「廳堂。」灶婆說，「吃鵝的第二朝。」
 
@@ -390,4 +406,4 @@ developmentStages:
 <li class="is-current"><strong>公元 263 年</strong><span>劉徽為《九章算術》作注，故事就在這一年</span></li>
 </ol>
 
-<p class="story-credit">買鵝一題改自《九章算術》卷七「盈不足」第一題：「今有共買物，人出八，盈三；人出七，不足四。問人數、物價各幾何？」劉徽解釋算法的話，按他的注文改寫。原題只說「共買物」，沒有說買的是鵝。驛站、渡口水漲、簿冊、那半塊封泥、余問、阿順、灶婆、田吏、何木匠、周圖吏和第七個人，以及各人的經歷都是虛構的。數學圖由程式繪製。故事由作者與 AI 協作寫成。</p>
+<p class="story-credit">買鵝一題改自《九章算術》卷七「盈不足」第一題：「今有共買物，人出八，盈三；人出七，不足四。問人數、物價各幾何？」劉徽解釋算法的話，按他的注文改寫。原題只說「共買物」，沒有說買的是鵝。驛站、渡口水漲、簿冊、那半塊封泥、余問、阿順、灶婆、田吏、何木匠、周圖吏和第七個人，以及各人的經歷都是虛構的。人物及場面圖由 AI 生成，屬想像圖；數學圖由程式繪製。故事由作者與 AI 協作寫成。</p>
