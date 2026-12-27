@@ -11,6 +11,7 @@ export const MATH_STORY = {
     { part: 1, title: '三是哪裏來的', topic: '割圓術與圓周率', cover: 'ep01/s4.webp' },
     { part: 2, title: '望山', topic: '不上山，怎樣量山高', cover: 'ep02/s3.webp' },
     { part: 3, title: '兩個都沒有說謊', topic: '上不了岸，怎樣量島有多遠', cover: 'ep03/s5.webp' },
+    { part: 4, title: '第七個人', topic: '一時多了錢，一時欠了錢，怎樣查出人數', cover: undefined },
   ],
   /** 時代小年表：專欄頁使用。current 是故事發生的一年。 */
   era: [
